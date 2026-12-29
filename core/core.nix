@@ -12,7 +12,8 @@
   systemd = ./systemd.nix;
   networking = ./networking.nix;
   audio = ./audio.nix;
-  virtualisation = ./virtualization.nix;
+  virtualisationKVM = ./virtualizationKVM.nix;
+  virtualisationVirtualBox = ./virtualizationVirtualBox.nix;
   flatpak = ./flatpak.nix;
 in {
   imports = [
@@ -25,7 +26,8 @@ in {
     systemd
     networking
     #audio
-    virtualisation
+    virtualisationKVM
+    virtualisationVirtualBox
     flatpak
   ];
 }

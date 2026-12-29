@@ -11,7 +11,6 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
-    agenix.inputs.home-manager.follows = "home-manager";
     musnix.url = "github:musnix/musnix";
   };
   outputs = {
@@ -35,6 +34,9 @@
         config = {
           allowUnfree = true;
           rocmSupport = true;
+          permittedInsecurePackages = [
+            "cloud-hypervisor-53.1"
+          ];
         };
       };
     mkPkgsUnstable = system:
